@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <title>Produk Tencent - Games</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header><div class="logo-text">TENCENT PRODUCTS</div></header>
+    <div class="wrapper">
+      <nav>
+        <a href="index.html">🏠 Beranda</a>
+        <a href="produk.html" class="active">🎮 Produk Game</a>
+        <a href="perusahaan.html">🏢 Perusahaan</a>
+        <a href="sejarah.html">📜 Sejarah</a>
+        <a href="biodata.html">👤 Biodata</a>
+        <a href="masukan.html">✉️ Masukan</a>
+        <a href="topup.html">🎁 Top Up Game</a>
+      </nav>
+      <main>
+        <h1>Katalog Game Global</h1>
+        <div class="card">
+          <img
+            src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1000&q=80"
+            class="img-box"
+            alt="Esports"
+          />
+          <h2>Dominasi Pasar Mobile & PC</h2>
+          <p>
+            Tencent Games menaungi studio-studio besar seperti Riot Games,
+            Supercell, dan TiMi Studio Group.
+          </p>
+
+          <h3>Daftar Game Terpopuler</h3>
+          <table>
+            <tr>
+              <th>Nama Game</th>
+              <th>Genre</th>
+              <th>Status</th>
+            </tr>
+            <tr>
+              <td>Honor of Kings</td>
+              <td>MOBA</td>
+              <td>Peringkat 1 Global</td>
+            </tr>
+            <tr>
+              <td>PUBG Mobile</td>
+              <td>Battle Royale</td>
+              <td>Terlaris Dunia</td>
+            </tr>
+            <tr>
+              <td>League of Legends</td>
+              <td>MOBA PC</td>
+              <td>Esports Terbesar</td>
+            </tr>
+          </table>
+        </div>
+      </main>
+    </div>
+  </body>
+   <audio id="bgMusic" autoplay loop>
+        <source src="Origami-chosic.com_.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const audio = document.getElementById("bgMusic");
+
+        const lastTime = localStorage.getItem("audioTime");
+        if (lastTime) {
+            audio.currentTime = parseFloat(lastTime);
+        }
+
+        audio.ontimeupdate = function() {
+            localStorage.setItem("audioTime", audio.currentTime);
+        };
+
+        audio.volume = 1.0;
+
+        document.addEventListener('click', () => {
+            if (audio.paused) {
+                audio.play();
+            }
+        }, { once: true });
+    </script>
+
+</body> 
+</html>

@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Tencent Games - Top Up</title>
+    <link rel="stylesheet" href="style.css" />
+
+    <style>
+      .form-group {
+        margin-bottom: 20px;
+      }
+      .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        color: var(--gold);
+        font-weight: 600;
+      }
+      .form-group select,
+      .form-group input {
+        width: 100%;
+        padding: 12px;
+        border-radius: 8px;
+        border: 1px solid var(--glass);
+        background: rgba(0, 0, 0, 0.5);
+        color: white;
+        box-sizing: border-box;
+        font-family: inherit;
+        font-size: 14px;
+        transition: 0.3s;
+      }
+      .form-group select:focus,
+      .form-group input:focus {
+        outline: none;
+        border-color: var(--tencent-blue);
+        box-shadow: 0 0 8px rgba(0, 82, 217, 0.5);
+      }
+      .form-group select option {
+        background: var(--dark-bg);
+        color: white;
+      }
+
+      .live-price-box {
+        background: rgba(255, 204, 0, 0.1);
+        border: 1px solid var(--gold);
+        padding: 15px;
+        border-radius: 8px;
+        margin-bottom: 15px;
+        text-align: right;
+      }
+      .live-price-box span {
+        display: block;
+        font-size: 12px;
+        color: #aaa;
+      }
+      .live-price-box strong {
+        font-size: 24px;
+        color: var(--gold);
+      }
+
+      .warning-text {
+        color: #ff4d4f;
+        font-size: 12px;
+        margin-top: 5px;
+        display: none;
+      }
+
+      .btn-submit {
+        background: var(--tencent-blue);
+        color: white;
+        border: none;
+        padding: 12px 24px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: bold;
+        font-size: 16px;
+        transition: 0.3s;
+        width: 100%;
+      }
+      .btn-submit:hover {
+        background: var(--gold);
+        color: var(--dark-bg);
+        transform: translateY(-2px);
+      }
+      .struk {
+        display: none;
+        margin-top: 20px;
+        padding: 15px;
+        border-left: 4px solid #00c853;
+        background: rgba(0, 200, 83, 0.1);
+        border-radius: 5px;
+        line-height: 1.6;
+      }
+    </style>
+  </head>
+  <body>
+    <header><div class="logo-text">TENCENT INTERACTIVE</div></header>
+    <div class="wrapper">
+      <nav>
+        <a href="index.html">🏠 Beranda</a>
+        <a href="produk.html">🎮 Produk Game</a>
+        <a href="perusahaan.html">🏢 Perusahaan</a>
+        <a href="sejarah.html">📜 Sejarah</a>
+        <a href="biodata.html">👤 Biodata</a>
+        <a href="masukan.html">✉️ Masukan</a>
+        <a href="topup.html" class="active">🎁 Top Up Game</a>
+      </nav>
+
+      <main>
+        <h1>Layanan Top-Up</h1>
+        <div class="card">
+          <h3>Pusat Top-Up Resmi Tencent</h3>
+          <p>
+            Beli UC, Token, atau CP untuk game Tencent favoritmu. Proses instan
+            dan aman.
+            <strong>Diskon 10% untuk pembelian di atas 300 item!</strong>
+          </p>
+
+          <form id="formTopup">
+            <div class="form-group">
+              <label for="userId">User ID & Zone ID:</label>
+              <input
+                type="text"
+                id="userId"
+                placeholder="Contoh: 12345678 (1234)"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="pilihanGame">Pilih Game:</label>
+              <select id="pilihanGame" required>
+                <option value="0" disabled selected>-- Pilih Game --</option>
+                <option value="250" data-nama="PUBG Mobile" data-item="UC">
+                  PUBG Mobile (Rp 250 / UC)
+                </option>
+                <option
+                  value="200"
+                  data-nama="Honor of Kings"
+                  data-item="Token"
+                >
+                  Honor of Kings (Rp 200 / Token)
+                </option>
+                <option
+                  value="150"
+                  data-nama="Call of Duty Mobile"
+                  data-item="CP"
+                >
+                  Call of Duty Mobile (Rp 150 / CP)
+                </option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="jumlahItem">Jumlah Top-Up:</label>
+              <input
+                type="number"
+                id="jumlahItem"
+                placeholder="Maks. 10.000 item"
+                min="1"
+                max="10000"
+                required
+              />
+              <div id="pesanLimit" class="warning-text">
+                *Maksimal pembelian hanya 10.000 item per transaksi!
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="metodeBayar">Metode Pembayaran:</label>
+              <select id="metodeBayar" required>
+                <option value="0">QRIS (Bebas Biaya Admin)</option>
+                <option value="1000">DANA (Biaya Admin Rp 1.000)</option>
+                <option value="1500">GoPay (Biaya Admin Rp 1.500)</option>
+              </select>
+            </div>
+
+            <div class="live-price-box">
+              <span>Total Estimasi Pembayaran:</span>
+              <strong id="hargaLive">Rp 0</strong>
+            </div>
+
+            <button type="submit" class="btn-submit">Beli Sekarang</button>
+          </form>
+
+          <div id="hasilHitung" class="struk"></div>
+        </div>
+      </main>
+    </div>
+
+    <audio id="bgMusic" autoplay loop>
+      <source src="Origami-chosic.com_.mp3" type="audio/mpeg" />
+    </audio>
+    <script>
+      const audio = document.getElementById("bgMusic");
+      const lastTime = localStorage.getItem("audioTime");
+      if (lastTime) {
+        audio.currentTime = parseFloat(lastTime);
+      }
+      audio.ontimeupdate = function () {
+        localStorage.setItem("audioTime", audio.currentTime);
+      };
+      audio.volume = 1.0;
+      document.addEventListener(
+        "click",
+        () => {
+          if (audio.paused) {
+            audio.play();
+          }
+        },
+        { once: true },
+      );
+    </script>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const form = document.getElementById("formTopup");
+        const dropdownGame = document.getElementById("pilihanGame");
+        const inputJumlah = document.getElementById("jumlahItem");
+        const dropdownBayar = document.getElementById("metodeBayar");
+        const teksHargaLive = document.getElementById("hargaLive");
+        const frameHasil = document.getElementById("hasilHitung");
+        const pesanLimit = document.getElementById("pesanLimit");
+
+        const BATAS_MAKSIMAL = 10000;
+
+        function hitungLive() {
+          const hargaSatuan = parseInt(dropdownGame.value) || 0;
+          let jumlah = parseInt(inputJumlah.value) || 0;
+          const admin = parseInt(dropdownBayar.value) || 0;
+
+          if (jumlah > BATAS_MAKSIMAL) {
+            inputJumlah.value = BATAS_MAKSIMAL;
+            jumlah = BATAS_MAKSIMAL;
+            pesanLimit.style.display = "block";
+          } else {
+            pesanLimit.style.display = "none";
+          }
+
+          let subtotal = hargaSatuan * jumlah;
+          let diskon = 0;
+
+          if (jumlah >= 300) {
+            diskon = subtotal * 0.1;
+          }
+
+          let totalAkhir = subtotal - diskon + admin;
+
+          if (totalAkhir > 0) {
+            teksHargaLive.innerHTML = `Rp ${totalAkhir.toLocaleString("id-ID")}`;
+          } else {
+            teksHargaLive.innerHTML = `Rp 0`;
+          }
+        }
+
+        if (dropdownGame) dropdownGame.addEventListener("change", hitungLive);
+        if (inputJumlah) inputJumlah.addEventListener("input", hitungLive);
+        if (dropdownBayar) dropdownBayar.addEventListener("change", hitungLive);
+
+        if (form) {
+          form.addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            const userId = document.getElementById("userId").value;
+            const namaGame =
+              dropdownGame.options[dropdownGame.selectedIndex].getAttribute(
+                "data-nama",
+              );
+            const namaItem =
+              dropdownGame.options[dropdownGame.selectedIndex].getAttribute(
+                "data-item",
+              );
+            const hargaSatuan = parseInt(dropdownGame.value);
+            let jumlah = parseInt(inputJumlah.value);
+            const admin = parseInt(dropdownBayar.value);
+
+            if (jumlah > BATAS_MAKSIMAL) jumlah = BATAS_MAKSIMAL;
+
+            let subtotal = hargaSatuan * jumlah;
+            let diskon = 0;
+            if (jumlah >= 300) {
+              diskon = subtotal * 0.1;
+            }
+            let totalAkhir = subtotal - diskon + admin;
+
+            frameHasil.style.display = "block";
+
+            let teksHasil = `
+                      <strong style="color: #00c853; font-size: 18px;">Transaksi Berhasil Dibuat!</strong><br><br>
+                      <strong>Detail Pesanan:</strong><br>
+                      User ID: ${userId}<br>
+                      Game: ${namaGame}<br>
+                      Item: ${jumlah} ${namaItem}<br><br>
+                      
+                      <strong>Rincian Harga:</strong><br>
+                      Harga Dasar: Rp ${subtotal.toLocaleString("id-ID")}<br>
+                  `;
+
+            if (diskon > 0) {
+              teksHasil += `Diskon Promo: <span style="color: var(--gold);">- Rp ${diskon.toLocaleString("id-ID")}</span><br>`;
+            }
+
+            teksHasil += `Biaya Admin: Rp ${admin.toLocaleString("id-ID")}<br>
+                  <hr style="border-color: var(--glass); margin: 10px 0;">
+                  Total Pembayaran: <strong style="color: var(--gold); font-size: 20px;">Rp ${totalAkhir.toLocaleString("id-ID")}</strong>
+                  `;
+
+            frameHasil.innerHTML = teksHasil;
+          });
+        }
+      });
+    </script>
+  </body>
+</html>

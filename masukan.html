@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Tencent Games - Masukan</title>
+    <link rel="stylesheet" href="style.css" />
+
+    <style>
+      .form-group {
+        margin-bottom: 20px;
+      }
+
+      .form-group label.judul-input {
+        display: block;
+        margin-bottom: 8px;
+        color: var(--gold);
+        font-weight: 600;
+      }
+
+      .form-group input[type="text"],
+      .form-group input[type="email"],
+      .form-group select,
+      .form-group textarea {
+        width: 100%;
+        padding: 12px;
+        border-radius: 8px;
+        border: 1px solid var(--glass);
+        background: rgba(0, 0, 0, 0.5);
+        color: white;
+        box-sizing: border-box;
+        font-family: inherit;
+        font-size: 14px;
+        transition: 0.3s;
+      }
+
+      .form-group select option {
+        background: var(--dark-bg);
+        color: white;
+      }
+
+      .form-group input:focus,
+      .form-group select:focus,
+      .form-group textarea:focus {
+        outline: none;
+        border-color: var(--tencent-blue);
+        box-shadow: 0 0 8px rgba(0, 82, 217, 0.5);
+      }
+
+      /* Styling khusus untuk Radio Button */
+      .radio-group {
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+        margin-top: 5px;
+      }
+
+      .radio-group label {
+        display: flex;
+        align-items: center;
+        color: white;
+        cursor: pointer;
+        font-size: 14px;
+      }
+
+      .radio-group input[type="radio"] {
+        margin-right: 8px;
+        cursor: pointer;
+      }
+
+      .btn-submit {
+        background: var(--tencent-blue);
+        color: white;
+        border: none;
+        padding: 12px 24px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: bold;
+        font-size: 14px;
+        transition: 0.3s;
+        width: 100%;
+      }
+
+      .btn-submit:hover {
+        background: var(--gold);
+        color: var(--dark-bg);
+        transform: translateY(-2px);
+      }
+    </style>
+  </head>
+  <body>
+    <header><div class="logo-text">TENCENT INTERACTIVE</div></header>
+    <div class="wrapper">
+      <nav>
+        <a href="index.html">🏠 Beranda</a>
+        <a href="produk.html">🎮 Produk Game</a>
+        <a href="perusahaan.html">🏢 Perusahaan</a>
+        <a href="sejarah.html">📜 Sejarah</a>
+        <a href="biodata.html">👤 Biodata</a>
+        <a href="masukan.html" class="active">✉️ Masukan</a>
+        <a href="topup.html">🎁 Top Up Game</a>
+      </nav>
+
+      <main>
+        <h1>Hubungi Kami</h1>
+        <div class="card">
+          <h3>Form Masukan & Saran</h3>
+          <p>
+            Silakan isi form lengkap di bawah ini. Kami sangat menghargai setiap
+            masukan dari para pemain.
+          </p>
+
+          <form id="masukanForm">
+            <div class="form-group">
+              <label for="namaUser" class="judul-input">Nama Lengkap:</label>
+              <input
+                type="text"
+                id="namaUser"
+                placeholder="Masukkan nama kamu..."
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="emailUser" class="judul-input">Alamat Email:</label>
+              <input
+                type="email"
+                id="emailUser"
+                placeholder="Contoh: player@gmail.com"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="kategoriPesan" class="judul-input"
+                >Kategori Pesan:</label
+              >
+              <select id="kategoriPesan" required>
+                <option value="" disabled selected>-- Pilih Kategori --</option>
+                <option value="Saran Fitur Baru">Saran Fitur Baru</option>
+                <option value="Laporan Bug / Error">Laporan Bug / Error</option>
+                <option value="Keluhan Layanan">Keluhan Layanan</option>
+                <option value="Pertanyaan Umum">Pertanyaan Umum</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="judul-input">Rating Pengalaman Bermain:</label>
+              <div class="radio-group">
+                <label
+                  ><input
+                    type="radio"
+                    name="rating"
+                    value="Sangat Puas"
+                    required
+                  />
+                  Sangat Puas 🤩</label
+                >
+                <label
+                  ><input type="radio" name="rating" value="Puas" /> Puas
+                  😊</label
+                >
+                <label
+                  ><input type="radio" name="rating" value="Biasa Saja" /> Biasa
+                  Saja 😐</label
+                >
+                <label
+                  ><input type="radio" name="rating" value="Kecewa" /> Kecewa
+                  😞</label
+                >
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="pesanUser" class="judul-input">Detail Pesan:</label>
+              <textarea
+                id="pesanUser"
+                rows="4"
+                placeholder="Ceritakan lebih detail masukan kamu di sini..."
+                required
+              ></textarea>
+            </div>
+
+            <button type="submit" class="btn-submit">
+              Kirim Masukan Sekarang
+            </button>
+          </form>
+
+          <div
+            id="hasilMasukan"
+            style="
+              display: none;
+              margin-top: 20px;
+              padding: 15px;
+              border-left: 4px solid var(--gold);
+              background: rgba(255, 204, 0, 0.1);
+              border-radius: 5px;
+            "
+          ></div>
+        </div>
+      </main>
+    </div>
+
+    <audio id="bgMusic" autoplay loop>
+      <source src="Origami-chosic.com_.mp3" type="audio/mpeg" />
+    </audio>
+
+    <script>
+      const audio = document.getElementById("bgMusic");
+      const lastTime = localStorage.getItem("audioTime");
+      if (lastTime) {
+        audio.currentTime = parseFloat(lastTime);
+      }
+      audio.ontimeupdate = function () {
+        localStorage.setItem("audioTime", audio.currentTime);
+      };
+      audio.volume = 1.0;
+      document.addEventListener(
+        "click",
+        () => {
+          if (audio.paused) {
+            audio.play();
+          }
+        },
+        { once: true },
+      );
+    </script>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const form = document.getElementById("masukanForm");
+        const frameHasil = document.getElementById("hasilMasukan");
+
+        if (form) {
+          form.addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            const nama = document.getElementById("namaUser").value;
+            const email = document.getElementById("emailUser").value;
+            const kategori = document.getElementById("kategoriPesan").value;
+            const pesan = document.getElementById("pesanUser").value;
+
+            const ratingPilihan = document.querySelector(
+              'input[name="rating"]:checked',
+            ).value;
+
+            frameHasil.style.display = "block";
+
+            frameHasil.innerHTML = `
+                      <strong style="color: var(--gold); font-size: 16px;">Terkirim! Terima kasih atas partisipasinya.</strong><br><br>
+                      <strong>Nama Lengkap:</strong> ${nama} <br>
+                      <strong>Email:</strong> ${email} <br>
+                      <strong>Kategori:</strong> ${kategori} <br>
+                      <strong>Rating:</strong> ${ratingPilihan} <br>
+                      <strong>Isi Masukan:</strong> <em>" ${pesan} "</em>
+                  `;
+
+            form.reset();
+          });
+        }
+      });
+    </script>
+  </body>
+</html>

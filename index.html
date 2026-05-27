@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <title>Tencent Games - Beranda</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <audio autoplay loop><source src="bg-music.mp3" type="audio/mpeg" /></audio>
+    <header><div class="logo-text">TENCENT INTERACTIVE</div></header>
+    <div class="wrapper">
+      <nav>
+        <a href="index.html" class="active">🏠 Beranda</a>
+        <a href="produk.html">🎮 Produk Game</a>
+        <a href="perusahaan.html">🏢 Perusahaan</a>
+        <a href="sejarah.html">📜 Sejarah</a>
+        <a href="biodata.html">👤 Biodata</a>
+        <a href="masukan.html">✉️ Masukan</a>
+        <a href="topup.html">🎁 Top Up Game</a>
+      </nav>
+      <main>
+        <h1 align="center">Selamat Datang</h1>
+        <div class="card">
+          <video autoplay muted loop class="video-frame">
+            <source src="Introduction Tencent .mp4" type="video/mp4" />
+          </video>
+          <h3>Masa Depan Hiburan Digital</h3>
+          <p>
+            Tencent Games adalah pemimpin global dalam pengembangan game. Kami
+            menghubungkan jutaan pemain melalui pengalaman interaktif yang luar
+            biasa.
+          </p>
+        </div>
+      </main>
+    </div>
+  </body>
+ <audio id="bgMusic" autoplay loop>
+        <source src="Origami-chosic.com_.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const audio = document.getElementById("bgMusic");
+
+        const lastTime = localStorage.getItem("audioTime");
+        if (lastTime) {
+            audio.currentTime = parseFloat(lastTime);
+        }
+
+        audio.ontimeupdate = function() {
+            localStorage.setItem("audioTime", audio.currentTime);
+        };
+
+        audio.volume = 1.0;
+
+        document.addEventListener('click', () => {
+            if (audio.paused) {
+                audio.play();
+            }
+        }, { once: true });
+    </script>
+
+</body>
+</html>

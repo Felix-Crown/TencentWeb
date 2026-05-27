@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Biodata Pengembang - Tencent Project</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      
+      .profile-container {
+        display: flex;
+        gap: 30px;
+        align-items: flex-start;
+      }
+
+      .profile-pic {
+        width: 250px;
+        height: 250px;
+        border-radius: 20px;
+        border: 4px solid var(--gold);
+        object-fit: cover;
+        box-shadow: 0 0 20px rgba(255, 204, 0, 0.3);
+      }
+
+      .info-list {
+        list-style: none;
+        padding: 0;
+      }
+
+      .info-list li {
+        margin-bottom: 15px;
+        font-size: 1.1em;
+        border-bottom: 1px solid var(--glass);
+        padding-bottom: 8px;
+      }
+
+      .info-list li strong {
+        color: var(--gold);
+        display: inline-block;
+        width: 150px;
+      }
+
+      .skill-badge {
+        display: inline-block;
+        background: var(--tencent-blue);
+        color: white;
+        padding: 5px 15px;
+        border-radius: 20px;
+        font-size: 0.9em;
+        margin-right: 5px;
+        margin-top: 5px;
+        border: 1px solid var(--gold);
+      }
+    </style>
+  </head>
+  <body>
+    <header><div class="logo-text">DEVELOPER PROFILE</div></header>
+
+    <div class="wrapper">
+      <nav>
+        <a href="index.html">🏠 Beranda</a>
+        <a href="produk.html">🎮 Produk Game</a>
+        <a href="perusahaan.html">🏢 Perusahaan</a>
+        <a href="sejarah.html">📜 Sejarah</a>
+        <a href="biodata.html" class="active">👤 Biodata</a>
+        <a href="masukan.html">✉️ Masukan</a>
+        <a href="topup.html">🎁 Top Up Game</a>
+      </nav>
+
+      <main>
+        <h1>Biodata Saya</h1>
+
+        <div class="card">
+          <div class="profile-container">
+            <img
+              src="WhatsApp Image 2026-04-05 at 14.42.59.jpeg"
+              class="profile-pic"
+              alt="Foto Profil"
+            />
+
+            <div class="profile-details">
+              <ul class="info-list">
+                <li><strong>Nama :</strong> Roiyan Felix G.H</li>
+                <li>
+                  <strong>Tempat Lahir :</strong> Kota Salatiga, Jawa Tengah
+                </li>
+                <li><strong>Tanggal Lahir :</strong> 23 Desember 2009</li>
+                <li><strong>Pekerjaan :</strong> Siswa</li>
+              </ul>
+
+              <h3>Hobi</h3>
+              <div class="skill-group">
+                <span class="skill-badge">Makan</span>
+                <span class="skill-badge">MainGame</span>
+                <span class="skill-badge">Tidur</span>
+                <span class="skill-badge">Belajar</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Visi & Misi</h3>
+          <p>
+            "Menjadi seorang pengembang teknologi yang mampu mengintegrasikan
+            dunia hiburan digital dengan inovasi pemrograman untuk masa depan
+            yang lebih seru."
+          </p>
+        </div>
+
+        <div class="footer-text">
+          &copy; 2026 Dibuat dengan Cinta dan Kasih Sayang.
+        </div>
+      </main>
+    </div>
+  </body>
+  <audio id="bgMusic" autoplay loop>
+        <source src="Origami-chosic.com_.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const audio = document.getElementById("bgMusic");
+
+        const lastTime = localStorage.getItem("audioTime");
+        if (lastTime) {
+            audio.currentTime = parseFloat(lastTime);
+        }
+
+        audio.ontimeupdate = function() {
+            localStorage.setItem("audioTime", audio.currentTime);
+        };
+
+        audio.volume = 1.0;
+        document.addEventListener('click', () => {
+            if (audio.paused) {
+                audio.play();
+            }
+        }, { once: true });
+    </script>
+
+</body>
+</html>

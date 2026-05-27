@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <title>Sejarah Tencent</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header><div class="logo-text">TENCENT HISTORY</div></header>
+    <div class="wrapper">
+      <nav>
+        <a href="index.html">🏠 Beranda</a>
+        <a href="produk.html">🎮 Produk Game</a>
+        <a href="perusahaan.html">🏢 Perusahaan</a>
+        <a href="sejarah.html" class="active">📜 Sejarah</a>
+        <a href="biodata.html">👤 Biodata</a>
+        <a href="masukan.html">✉️ Masukan</a>
+        <a href="topup.html">🎁 Top Up Game</a>
+      </nav>
+      <main>
+        <h1>Perjalanan Sejarah</h1>
+        <div class="card">
+          <img
+            src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1000&q=80"
+            class="img-box"
+            alt="Tech History"
+          />
+          <h2>Evolusi dari 1998</h2>
+          <p>
+            Tencent didirikan oleh Pony Ma dan rekan-rekannya pada November
+            1998. Produk pertama mereka yang sukses adalah QQ (layanan pesan
+            instan).
+          </p>
+          <p>
+            Pada tahun 2011, Tencent meluncurkan WeChat yang kini menjadi "Super
+            App" di Tiongkok, dan mulai melakukan akuisisi besar-besaran di
+            industri gaming global.
+          </p>
+        </div>
+      </main>
+    </div>
+  </body>
+ <audio id="bgMusic" autoplay loop>
+        <source src="Origami-chosic.com_.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const audio = document.getElementById("bgMusic");
+
+        const lastTime = localStorage.getItem("audioTime");
+        if (lastTime) {
+            audio.currentTime = parseFloat(lastTime);
+        }
+
+        audio.ontimeupdate = function() {
+            localStorage.setItem("audioTime", audio.currentTime);
+        };
+
+        audio.volume = 1.0;
+
+        document.addEventListener('click', () => {
+            if (audio.paused) {
+                audio.play();
+            }
+        }, { once: true });
+    </script>
+
+</body> 
+</html>

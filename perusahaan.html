@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <title>Perusahaan Tencent</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header><div class="logo-text">TENCENT CORPORATE</div></header>
+    <div class="wrapper">
+      <nav>
+        <a href="index.html">🏠 Beranda</a>
+        <a href="produk.html">🎮 Produk Game</a>
+        <a href="perusahaan.html" class="active">🏢 Perusahaan</a>
+        <a href="sejarah.html">📜 Sejarah</a>
+        <a href="biodata.html">👤 Biodata</a>
+        <a href="masukan.html">✉️ Masukan</a>
+        <a href="topup.html">🎁 Top Up Game</a>
+      </nav>
+      <main>
+        <h1>Tentang Perusahaan</h1>
+        <div class="card">
+          <img
+            src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1000&q=80"
+            class="img-box"
+            alt="Tencent HQ"
+          />
+          <h2>Teknologi untuk Kebaikan</h2>
+          <p>
+            Tencent adalah perusahaan internet dan teknologi terkemuka yang
+            berpusat di Shenzhen, Tiongkok. Kami menggunakan teknologi untuk
+            memperkaya kehidupan pengguna internet di seluruh dunia.
+          </p>
+          <p>
+            Layanan kami meliputi komunikasi (WeChat), media sosial, berita,
+            periklanan, pembayaran digital, dan tentu saja, Gaming.
+          </p>
+        </div>
+      </main>
+    </div>
+  </body>
+  <audio id="bgMusic" autoplay loop>
+        <source src="Origami-chosic.com_.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const audio = document.getElementById("bgMusic");
+
+        const lastTime = localStorage.getItem("audioTime");
+        if (lastTime) {
+            audio.currentTime = parseFloat(lastTime);
+        }
+
+        audio.ontimeupdate = function() {
+            localStorage.setItem("audioTime", audio.currentTime);
+        };
+
+        audio.volume = 1.0;
+
+        document.addEventListener('click', () => {
+            if (audio.paused) {
+                audio.play();
+            }
+        }, { once: true });
+    </script>
+
+</body>
+ 
+
+</html>
